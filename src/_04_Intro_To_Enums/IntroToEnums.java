@@ -1,6 +1,7 @@
 package _04_Intro_To_Enums;
 
-public class IntroToEnums {
+public class
+IntroToEnums {
 	// An enum (short for enumerated type) is a way to 
 	// categorize a set of states for one by one referencing 
 	

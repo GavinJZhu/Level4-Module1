@@ -41,22 +41,13 @@ public class ArrayList <T>{
 	}
 	
 	public void set(int loc, T val) throws IndexOutOfBoundsException {
-		T[] newArray = (T[]) new Object[array.length];
-		for (int i = 0; i < array.length; i++) {
-			if (i == loc) {
-			newArray[i] = val;
-			}
-			else {
-				newArray[i]=array[i];
-			}
-		}
-		array = newArray;
+		array[loc]  = val;
 	}
 	
 	public void remove(int loc) throws IndexOutOfBoundsException {
 		boolean isRemoved = false;
 		T[] newArray = (T[]) new Object[array.length-1];
-		for (int i = 0; i < array.length-1; i++) {
+		for (int i = 0; i < array.length; i++) {
 			if ((i == loc) && !isRemoved) {
 				isRemoved = true;
 			}
@@ -64,19 +55,22 @@ public class ArrayList <T>{
 				newArray[i] = array[i];
 			}
 			else {
-				newArray[i] = array[i-1];
+				newArray[i-1] = array[i];
 			}
-			System.out.println(Arrays.toString(newArray));
 		}
 		array = newArray;
 	}
 	
 	public boolean contains(T val) {
-		
+        for (T t : array) {
+            if (t.equals(val)) {
+                return true;
+            }
+        }
 		return false;
 	}
 
 	public int size()  {
-		return 0;
+		return array.length;
 	}
 }
