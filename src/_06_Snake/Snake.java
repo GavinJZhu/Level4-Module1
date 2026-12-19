@@ -24,8 +24,27 @@ public class Snake {
 	}
 
 	public void feed() {
+		Location locationOfLastSegment = new Location(snake.getLast().getLocation().x, snake.getLast().getLocation().y);
+		switch (currentDirection) {
+			case UP: {
+				snake.add(new SnakeSegment(new Location(locationOfLastSegment.x, locationOfLastSegment.y-1), BODY_SIZE));
+				break;
+			}
+			case DOWN: {
+				snake.add(new SnakeSegment(new Location(locationOfLastSegment.x, locationOfLastSegment.y+1), BODY_SIZE));
+				break;
+			}
+			case LEFT: {
+				snake.add(new SnakeSegment(new Location(locationOfLastSegment.x-1, locationOfLastSegment.y), BODY_SIZE));
+				break;
+			}
+			case RIGHT: {
+				snake.add(new SnakeSegment(new Location(locationOfLastSegment.x+1, locationOfLastSegment.y), BODY_SIZE));
+				break;
+			}
+		}
 		//1. add a new SnakeSegment object to the snake
-		snake.add(new SnakeSegment(snake.get(0).getLocation(), BODY_SIZE));
+
 	}
 
 	public Location getHeadLocation() {
@@ -38,47 +57,39 @@ public class Snake {
 		//   of the snake and calculate its next x and y position.
 		switch (currentDirection) {
 			case UP:{
-				for (int i=snake.size()-1; i>0; i--) {
-					 snake.get(i).setLocation(snake.get(i-1).getLocation());
-				}
 				head.getLocation().y-=1;
 				canMove = true;
 				break;
 			}
 			case DOWN:{
-				for (int i=snake.size()-1; i>0; i--) {
-					snake.get(i).setLocation(snake.get(i-1).getLocation());
-				}
 				head.getLocation().y+=1;
 				canMove = true;
 				break;
 			}
 			case LEFT:{
-				for (int i=snake.size()-1; i>0; i--) {
-					snake.get(i).setLocation(snake.get(i-1).getLocation());
-				}
 				head.getLocation().x-=1;
 				canMove = true;
 				break;
 			}
 			case RIGHT:{
-				for (int i=snake.size()-1; i>0; i--) {
-					snake.get(i).setLocation(snake.get(i-1).getLocation());
-				}
 				head.getLocation().x+=1;
 				canMove = true;
 				break;
 			}
-
-
-
-
 		}
 
 		//2. Iterate through the SnakeSegments in reverse order
 		//2a. Update each snake segment to the location of the segment 
 		//    in front of it.
-		
+		for (int i=snake.size()-1; i>0; i--) {
+			if (i==snake.indexOf(head)){
+				break;
+			}
+			else {
+				snake.get(i).setLocation(snake.get(i-1).getLocation());
+				canMove = true;
+			}
+		}
 		
 		//3. set the location of the head to the new location calculated in step 1
 		
@@ -109,7 +120,7 @@ public class Snake {
 	public boolean isOutOfBounds() {
 		//1. complete the method so it returns true if the head of the snake is outside of the window
 		//   and false otherwise
-		if (head.getLocation().x<0 || head.getLocation().y<0 || head.getLocation().x>15 || head.getLocation().y>12) {
+		if (head.getLocation().x<0 || head.getLocation().y<0 || head.getLocation().x==15 || head.getLocation().y==12) {
 			return true;
 		}
 		return false;
@@ -118,10 +129,13 @@ public class Snake {
 	public boolean isHeadCollidingWithBody() {
 		//1. complete the method so it returns true if the head is located
 		//   in the same location as any other body segment
-		for (SnakeSegment snakeSegment : snake) {
-			if (head.getLocation().x == snakeSegment.getLocation().x && head.getLocation().y == snakeSegment.getLocation().y) {
-				System.out.println(snakeSegment.getLocation().x + " " + snakeSegment.getLocation().y);
-				System.out.println(head.getLocation().x +  " " + head.getLocation().y);
+		for (int i=0; i<snake.size(); i++) {
+			System.out.println(snake.get(i).getLocation().x + " " + snake.get(i).getLocation().y);
+			System.out.println(head.getLocation().x +  " " + head.getLocation().y);
+			if (i == snake.indexOf(head)){
+				break;
+			}
+			else if (head.getLocation().x == snake.get(i).getLocation().x && snake.get(i).getLocation().y == head.getLocation().y) {
 				return true;
 			}
 		}
