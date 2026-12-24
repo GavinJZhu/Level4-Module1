@@ -175,7 +175,7 @@ public class _00_SnakeGame implements ActionListener, KeyListener {
 		//   reset the snake and the food and start the timer
 		//   else, exit the game
 		if (response == JOptionPane.YES_OPTION) {
-			setDefaultSnakeLocation();
+			snake.reset(new Location(WIDTH / 2, HEIGHT / 2));
 			timer.start();
 		}
 		else{
