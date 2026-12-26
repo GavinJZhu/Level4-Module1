@@ -123,25 +123,33 @@ public class _00_SnakeGame implements ActionListener, KeyListener {
 		//   to determine which key was pressed.
 		switch (e.getKeyCode()) {
 			case KeyEvent.VK_UP:{
-				snake.setDirection(Direction.UP);
+				if (snake.currentDirection != Direction.DOWN) {
+					snake.setDirection(Direction.UP);
+				}
 				break;
 			}
 			case KeyEvent.VK_DOWN:{
-				snake.setDirection(Direction.DOWN);
+				if (snake.currentDirection != Direction.UP) {
+					snake.setDirection(Direction.DOWN);
+				}
 				break;
 			}
 			case KeyEvent.VK_LEFT:{
-				snake.setDirection(Direction.LEFT);
+				if (snake.currentDirection != Direction.RIGHT) {
+					snake.setDirection(Direction.LEFT);
+				}
 				break;
 			}
 			case KeyEvent.VK_RIGHT:{
-				snake.setDirection(Direction.RIGHT);
+				if (snake.currentDirection != Direction.LEFT) {
+					snake.setDirection(Direction.RIGHT);
+				}
 				break;
 			}
-			case KeyEvent.VK_SPACE:{
-				snake.feed();
-				break;
-			}
+//			case KeyEvent.VK_SPACE:{
+//				snake.feed();
+//				break;
+//			}
 		}
 		// if an arrow key is pressed, set the snake's 
 		// direction accordingly
@@ -164,7 +172,6 @@ public class _00_SnakeGame implements ActionListener, KeyListener {
 	}
 
 	private void gameOver() {
-		
 		//1. stop the timer
 		timer.stop();
 		//2. tell the user their snake is dead
