@@ -24,28 +24,54 @@ public class Snake {
 	}
 
 	public void feed() {
+		//1. add a new SnakeSegment object to the snake
+		//i do not know how to make this less complicated sorry
 		Location locationOfLastSegment = new Location(snake.getLast().getLocation().x, snake.getLast().getLocation().y);
-		switch (currentDirection) {
-			case UP: {
+
+		if (snake.size()>1) {
+			Location locationOfSecondToLast = new Location(snake.get(snake.size() - 2).getLocation().x, snake.get(snake.size() - 2).getLocation().y);
+
+			//add one under
+			if (locationOfLastSegment.x == locationOfSecondToLast.x && locationOfLastSegment.y > locationOfSecondToLast.y) {
 				snake.add(new SnakeSegment(new Location(locationOfLastSegment.x, locationOfLastSegment.y + 1), BODY_SIZE));
-				break;
 			}
-			case DOWN: {
+
+			//add one above
+			else if (locationOfLastSegment.x == locationOfSecondToLast.x && locationOfLastSegment.y < locationOfSecondToLast.y) {
 				snake.add(new SnakeSegment(new Location(locationOfLastSegment.x, locationOfLastSegment.y - 1), BODY_SIZE));
-				break;
 			}
-			case LEFT: {
+
+			//add one to the right
+			else if (locationOfLastSegment.x > locationOfSecondToLast.x && locationOfLastSegment.y == locationOfSecondToLast.y) {
 				snake.add(new SnakeSegment(new Location(locationOfLastSegment.x + 1, locationOfLastSegment.y), BODY_SIZE));
-				break;
 			}
-			case RIGHT: {
+
+			//add one to the left
+			else {
 				snake.add(new SnakeSegment(new Location(locationOfLastSegment.x - 1, locationOfLastSegment.y), BODY_SIZE));
-				break;
 			}
 		}
-		//1. add a new SnakeSegment object to the snake
 
-
+		else  {
+			switch (currentDirection) {
+				case UP: {
+					snake.add(new SnakeSegment(new Location(locationOfLastSegment.x, locationOfLastSegment.y + 1), BODY_SIZE));
+					break;
+				}
+				case DOWN: {
+					snake.add(new SnakeSegment(new Location(locationOfLastSegment.x, locationOfLastSegment.y - 1), BODY_SIZE));
+					break;
+				}
+				case LEFT: {
+					snake.add(new SnakeSegment(new Location(locationOfLastSegment.x + 1, locationOfLastSegment.y), BODY_SIZE));
+					break;
+				}
+				case RIGHT: {
+					snake.add(new SnakeSegment(new Location(locationOfLastSegment.x - 1, locationOfLastSegment.y), BODY_SIZE));
+					break;
+				}
+			}
+		}
 	}
 
 	public Location getHeadLocation() {
@@ -81,7 +107,6 @@ public class Snake {
 				break;
 			}
 		}
-//		System.out.println("head updated to: "+snake.getFirst().getLocation().x + " " + snake.getFirst().getLocation().y);
 		//2. Iterate through the SnakeSegments in reverse order
 		//2a. Update each snake segment to the location of the segment 
 		//    in front of it.
@@ -89,7 +114,9 @@ public class Snake {
 		//updates body
 		for (int i=snake.size()-1; i>0; i--) {
 			if (i==1){
+				//3. set the location of the head to the new location calculated in step 1
 				snake.get(i).setLocation(snakeHeadPrevLocation);
+				//4. set canMove to true
 				canMove = true;
 			}
 			//moves the last segment of the snake to the segment before's location
@@ -97,15 +124,7 @@ public class Snake {
 				snake.get(i).setLocation(snake.get(i - 1).getLocation());
 				canMove = true;
 			}
-//			System.out.println("body updated to: "+snake.get(i).getLocation().x + " " + snake.get(i).getLocation().y);
-//			System.out.println("body index: "+ i);
 		}
-		
-		//3. set the location of the head to the new location calculated in step 1
-		
-
-		//4. set canMove to true
-		
 	}
 
 	public void setDirection(Direction d) {
@@ -140,8 +159,6 @@ public class Snake {
 		//1. complete the method so it returns true if the head is located
 		//   in the same location as any other body segment
 		for (int i=1; i<snake.size(); i++) {
-//			System.out.println(snake.get(i).getLocation().x + " " + snake.get(i).getLocation().y);
-//			System.out.println(head.getLocation().x +  " " + head.getLocation().y);
 			if (i == snake.indexOf(head)){
 				break;
 			}

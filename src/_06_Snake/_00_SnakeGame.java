@@ -146,10 +146,6 @@ public class _00_SnakeGame implements ActionListener, KeyListener {
 				}
 				break;
 			}
-//			case KeyEvent.VK_SPACE:{
-//				snake.feed();
-//				break;
-//			}
 		}
 		// if an arrow key is pressed, set the snake's 
 		// direction accordingly
